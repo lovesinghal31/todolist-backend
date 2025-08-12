@@ -1,5 +1,7 @@
 import nodemailer from "nodemailer";
 
+console.log('FROM_EMAIL in sendEmail.js:', process.env.FROM_EMAIL);
+
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST,
   port: process.env.SMTP_PORT,
@@ -13,7 +15,7 @@ const transporter = nodemailer.createTransport({
 const sendEmail = async ({ to, subject, html }) => {
   try {
     const mailOptions = {
-      from: process.env.EMAIL_FROM,
+      from: process.env.FROM_EMAIL,
       to,
       subject,
       html,
